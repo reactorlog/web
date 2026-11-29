@@ -20,6 +20,10 @@ prefix stripped.
 
 Use `npm run dev:web` only when you already manage the API yourself.
 
+Production builds that talk to a separate API host set `VITE_API_ORIGIN` at build time
+(for example `https://api.reactorlog.com`). Paths stay `/api/sites` so they match the
+Fly `Public` mount. Leave the variable unset for local Vite proxying.
+
 Optional data load (NRC must be reachable):
 
 ```sh

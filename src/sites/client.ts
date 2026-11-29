@@ -1,3 +1,4 @@
+import { apiUrl } from './apiUrl'
 import { parseSiteDetail, parseSites } from './parse'
 import type { Site, SiteDetail } from './types'
 
@@ -26,7 +27,7 @@ async function readJson(response: Response): Promise<unknown> {
 export async function fetchSites(): Promise<Site[]> {
   let response: Response
   try {
-    response = await fetch('/api/sites')
+    response = await fetch(apiUrl('/api/sites'))
   } catch {
     throw new Error('network error loading sites')
   }
@@ -39,7 +40,7 @@ export async function fetchSites(): Promise<Site[]> {
 export async function fetchSite(id: string): Promise<SiteDetail> {
   let response: Response
   try {
-    response = await fetch(`/api/sites/${encodeURIComponent(id)}`)
+    response = await fetch(apiUrl(`/api/sites/${encodeURIComponent(id)}`))
   } catch {
     throw new Error('network error loading site')
   }

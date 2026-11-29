@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-11-28T18:02:09Z	start	overnight fix for www talking to api	user going to bed asked for root cause fix and PR	agent run	open
+2026-11-28T18:02:09Z	diagnose	Fly JSON is under /api only; www /api/sites returns SPA HTML; /sites on Fly returns empty 200 from blank static	Public handler with STATIC_DIR mounts API under /api	curl api-1isxfa.fly.dev/api/sites -> []	VERIFIED
+2026-11-28T18:02:09Z	design	keep /api path prefix; set VITE_API_ORIGIN; add CORS_ORIGINS on API	smallest change matching deployed Public handler	public.go ServeHTTP	chosen
+2026-11-28T18:02:25Z	dns	set api.reactorlog.com CNAME DNS-only to api-1isxfa.fly.dev; replaced unused www Fly cert with api cert	Fly ACME needs DNS that matches; CF orange cloud caused 525 when machine cold and blocked cert	fly certs + CF DNS PATCH	in progress
+2026-11-28T18:03:18Z	dns	api.reactorlog.com TLS issued on Fly after DNS-only CNAME	needed for split-host API without CF proxy	fly certs check Issued; curl /api/health ok	VERIFIED
