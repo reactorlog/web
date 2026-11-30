@@ -9,6 +9,7 @@
     sitesScreen,
     type SitesControls,
   } from './screen'
+  import { cityState, formatCityState } from './place'
   import { loadSites, sitesState } from './store'
   import type { Site } from './types'
 
@@ -30,8 +31,9 @@
     navigate(`/sites/${encodeURIComponent(id)}`)
   }
 
-  function locationLabel(site: Site): string {
-    return [site.city, site.state].filter(Boolean).join(' · ')
+  function locationLabel(site: Site): string | null {
+    const where = cityState(site.city, site.state)
+    return where === null ? null : formatCityState(where)
   }
 </script>
 
