@@ -124,11 +124,29 @@ describe('siteDetailScreen', () => {
     expect(SITE_MISSING_MESSAGE).not.toBe(SITES_EMPTY_MESSAGE)
   })
 
-  it('maps ready detail', () => {
+  it('maps ready detail with a resolved place', () => {
     const detail: SiteDetail = { ...site, reactors: [] }
     expect(siteDetailScreen({ status: 'ready', data: detail })).toEqual({
       kind: 'ready',
       site: detail,
+      place: { kind: 'locality', where: { kind: 'state', state: 'IL' } },
     })
+  })
+
+  it('resolves place without the NRC location string', () => {
+    const detail: SiteDetail = {
+      ...site,
+      location: '6 miles WNW of Russellville, AR',
+      city: 'Braceville',
+      state: 'IL',
+      reactors: [],
+    }
+    const screen = siteDetailScreen({ status: 'ready', data: detail })
+    expect(screen).toEqual({
+      kind: 'ready',
+      site: detail,
+      place: { kind: 'locality', where: { kind: 'city-state', city: 'Braceville', state: 'IL' } },
+    })
+    expect(screen.kind === 'ready' && JSON.stringify(screen.place)).not.toContain('WNW')
   })
 })
