@@ -69,9 +69,16 @@ export function formatPostalLine(
   const c = trimField(city)
   const s = trimField(state)
   const z = trimField(zip)
-  if (c === null && s === null) return null
-  const locality = c !== null && s !== null ? `${c}, ${s}` : (c ?? s)!
-  return z !== null ? `${locality} ${z}` : locality
+  if (c !== null && s !== null) {
+    return z !== null ? `${c}, ${s} ${z}` : `${c}, ${s}`
+  }
+  if (c !== null) {
+    return z !== null ? `${c} ${z}` : c
+  }
+  if (s !== null) {
+    return z !== null ? `${s} ${z}` : s
+  }
+  return null
 }
 
 export function formatCoordinates(point: { latitude: number; longitude: number }): string {
