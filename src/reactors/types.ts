@@ -6,6 +6,7 @@ export type Reactor = {
   docket_number: string
   reactor_type: string
   design: string | null
+  capacity_mw: number | null
   created_at: string
   updated_at: string
 }
