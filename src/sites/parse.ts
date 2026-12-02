@@ -76,6 +76,7 @@ export function parseReactor(value: unknown): Reactor {
     docket_number: readString(value.docket_number, 'docket_number'),
     reactor_type: readString(value.reactor_type, 'reactor_type'),
     design: readNullableString(value.design, 'design'),
+    capacity_mw: readNullableNumber(value.capacity_mw, 'capacity_mw'),
     created_at: readString(value.created_at, 'created_at'),
     updated_at: readString(value.updated_at, 'updated_at'),
   }

@@ -1,4 +1,5 @@
 import type { LoadState, Site, SiteDetail } from './types'
+import { resolveSitePlace, type SitePlace } from './place'
 
 export const SITES_EMPTY_MESSAGE = 'No nuclear power sites found'
 export const SITE_MISSING_MESSAGE = 'Site not found'
@@ -23,7 +24,7 @@ export type SitesScreen =
 export type SiteDetailScreen =
   | { kind: 'loading' }
   | { kind: 'empty'; message: typeof SITE_MISSING_MESSAGE }
-  | { kind: 'ready'; site: SiteDetail }
+  | { kind: 'ready'; site: SiteDetail; place: SitePlace }
 
 function sortSitesByName(sites: Site[]): Site[] {
   return [...sites].sort((a, b) => a.name.localeCompare(b.name))
@@ -78,6 +79,6 @@ export function siteDetailScreen(state: LoadState<SiteDetail>): SiteDetailScreen
     case 'error':
       return { kind: 'empty', message: SITE_MISSING_MESSAGE }
     case 'ready':
-      return { kind: 'ready', site: state.data }
+      return { kind: 'ready', site: state.data, place: resolveSitePlace(state.data) }
   }
 }
